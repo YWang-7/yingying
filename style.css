@@ -160,10 +160,15 @@ h2 {
   height: 1.15rem;
 }
 
-/* On medium screens, the contact links sit under the photo */
+/* On narrower screens, the text moves below; the links stay right of the photo */
 @media (max-width: 68rem) {
+  .about {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
   .profile {
-    flex-direction: column;
+    order: -1;
   }
 }
 
@@ -187,7 +192,7 @@ h2 {
   gap: 0 1.5rem;
 }
 
-/* On phones, the photo sits above the text */
+/* Phones and small tablets */
 @media (max-width: 48rem) {
   main {
     padding-top: 2rem;
@@ -206,12 +211,17 @@ h2 {
     grid-template-columns: 1fr;
   }
 
-  .about {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
+  .profile {
+    gap: 0.9rem;
   }
 
-  .profile {
-    order: -1;
+  .photo {
+    flex: none;
+    width: 7.5rem;
+  }
+
+  .contact a {
+    font-size: 0.85rem;
+    overflow-wrap: anywhere;
   }
 }
