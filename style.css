@@ -106,7 +106,7 @@ h1 {
 /* About page: text on the left, photo with contact links on the right */
 .about {
   display: grid;
-  grid-template: "head side" auto "bio side" 1fr / 1fr 22rem;
+  grid-template: "head side" auto "bio side" 1fr / 1fr 15rem;
   gap: 1.5rem 4rem;
 }
 
@@ -203,7 +203,7 @@ strong {
 
 @media (max-width: 56rem) {
   .about {
-    grid-template-columns: 1fr 16rem;
+    grid-template-columns: 1fr 13rem;
     column-gap: 2.5rem;
   }
 }
@@ -229,7 +229,7 @@ strong {
   }
 
   .side img {
-    max-width: 18rem;
+    max-width: 11rem;
   }
 
   section {
