@@ -122,7 +122,7 @@ h2 {
 /* About page: photo on the left, introduction and contact links on its right */
 .intro {
   display: grid;
-  grid-template: "photo head" 1fr "photo contact" auto / var(--side) 1fr;
+  grid-template: "photo head" 1fr "photo contact" 1fr / var(--side) 1fr;
   column-gap: var(--gap);
 }
 
@@ -133,24 +133,19 @@ h2 {
   height: auto;
 }
 
-.intro-head {
-  grid-area: head;
-}
-
+/* Welcome and the contact links are centred together beside the photo */
 .intro h1 {
+  grid-area: head;
+  align-self: end;
   font-size: 3.5rem;
   font-weight: 700;
   line-height: 1.1;
 }
 
-.role {
-  margin: 1.25rem 0 0;
-  font-size: 1.1rem;
-}
-
 /* Contact links: one highlighted row */
 .contact {
   grid-area: contact;
+  align-self: start;
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem 1.5rem;
@@ -248,6 +243,7 @@ strong {
   }
 
   .contact {
+    align-self: stretch;
     flex-direction: column;
     flex-wrap: nowrap;
     justify-content: center;
