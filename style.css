@@ -1,0 +1,185 @@
+:root {
+  --heading: #2b4c6f;
+  --text: #4b5563;
+  --accent: #c2256e;
+  --serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --sans: "Open Sans", "Segoe UI", system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  line-height: 1.6;
+  color: var(--text);
+  background: #ffffff;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+main a:hover {
+  text-decoration: underline;
+}
+
+/* Top bar: name on the left, links on the right */
+.site-header {
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+}
+
+.bar {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 1.25rem 1.5rem;
+}
+
+.site-name {
+  font-family: var(--serif);
+  font-size: 1.75rem;
+  font-style: italic;
+  color: var(--heading);
+}
+
+.site-name span {
+  margin-left: 0.4rem;
+  padding-left: 0.9rem;
+  border-left: 1px solid #9ca3af;
+  font-family: KaiTi, STKaiti, "Kaiti SC", serif;
+  font-size: 0.92em; /* looks the same height as the English name */
+  font-style: normal;
+  white-space: nowrap;
+  -webkit-text-stroke: 0.4px currentColor; /* thickens KaiTi to match Georgia */
+}
+
+nav {
+  display: flex;
+  gap: 2rem;
+}
+
+nav a {
+  padding-bottom: 0.15rem;
+  font-family: var(--serif);
+  font-size: 1.2rem;
+  font-style: italic;
+  color: var(--heading);
+  border-bottom: 2px solid transparent;
+}
+
+nav a:hover,
+nav a[aria-current="page"] {
+  border-bottom-color: var(--accent);
+}
+
+main {
+  box-sizing: border-box;
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 3.5rem 1.5rem;
+}
+
+h1,
+h2 {
+  font-family: var(--serif);
+  color: var(--heading);
+}
+
+h1 {
+  margin: 0 0 1.5rem;
+  font-size: 2.25rem;
+  line-height: 1.2;
+}
+
+/* Short coloured line under the page title */
+h1::after {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 3px;
+  margin-top: 0.75rem;
+  background: var(--accent);
+}
+
+h2 {
+  margin: 2.5rem 0 1rem;
+  font-size: 1.4rem;
+}
+
+/* About page: text on the left, photo on the right */
+.about {
+  display: grid;
+  grid-template-columns: 1fr 22rem;
+  gap: 3rem;
+  align-items: start;
+}
+
+.about p {
+  margin: 0 0 1.25rem;
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+}
+
+.entries,
+.publications {
+  max-width: 52rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.entries li,
+.publications li {
+  margin-bottom: 1rem;
+}
+
+/* Background page: dates on the left, details on the right */
+.entries li {
+  display: grid;
+  grid-template-columns: 10rem 1fr;
+  gap: 0 1.5rem;
+}
+
+/* On phones, the photo sits above the text */
+@media (max-width: 48rem) {
+  main {
+    padding-top: 2rem;
+  }
+
+  nav {
+    gap: 1.25rem;
+  }
+
+  nav a {
+    font-size: 1.1rem;
+  }
+
+  .entries li {
+    grid-template-columns: 1fr;
+  }
+
+  .about {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .photo {
+    order: -1;
+    max-width: 16rem;
+  }
+}
