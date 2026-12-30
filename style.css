@@ -162,7 +162,8 @@ h2 {
   }
 
   nav {
-    gap: 1.25rem;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
   }
 
   nav a {
