@@ -1,16 +1,18 @@
 :root {
-  --navy: #1f3a5f;
-  --text: #374151;
-  --muted: #6b7280;
-  --line: #dfe3e8;
+  --navy: #24405e;
+  --text: #3b4350;
+  --muted: #687180;
+  --line: #e3e6ea;
   --serif: Georgia, "Times New Roman", serif;
   --sans: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
-  --side: 15rem; /* width of the left column on every page */
-  --gap: 3.5rem;
 }
 
 * {
   box-sizing: border-box;
+}
+
+html {
+  scrollbar-gutter: stable; /* keeps everything in the same place on every page */
 }
 
 body {
@@ -31,7 +33,7 @@ a:focus-visible {
   outline-offset: 4px;
 }
 
-/* Top bar: name on the left, links on the right */
+/* Top bar: name on the left, menu on the right */
 .site-header {
   border-bottom: 1px solid var(--line);
 }
@@ -48,40 +50,33 @@ main {
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem 2rem;
+  gap: 0.75rem 2rem;
   padding-top: 1.5rem;
   padding-bottom: 1.5rem;
 }
 
 .site-name {
   font-family: var(--serif);
-  font-size: 1.5rem;
+  font-size: 1.4rem;
   font-style: italic;
-  line-height: 1.3;
 }
 
 .site-name span {
-  margin-left: 0.4rem;
-  padding-left: 0.9rem;
-  border-left: 1px solid #b6bec9;
+  margin-left: 0.35rem;
+  padding-left: 0.8rem;
+  border-left: 1px solid #aeb7c2;
   font-family: KaiTi, STKaiti, "Kaiti SC", serif;
-  font-size: 0.92em; /* looks the same height as the English name */
   font-style: normal;
   white-space: nowrap;
-  -webkit-text-stroke: 0.3px currentColor; /* thickens KaiTi to match Georgia */
 }
 
 nav {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 2rem;
+  gap: 1.75rem;
 }
 
 nav a {
   padding-bottom: 0.1rem;
-  font-family: var(--serif);
-  font-size: 1.05rem;
-  font-style: italic;
   border-bottom: 1px solid transparent;
 }
 
@@ -90,7 +85,6 @@ nav a[aria-current="page"] {
   border-bottom-color: var(--navy);
 }
 
-/* Headings */
 main {
   padding-top: 4rem;
   padding-bottom: 5rem;
@@ -105,61 +99,53 @@ h2 {
 }
 
 h1 {
-  font-size: 2.5rem;
-  line-height: 1.2;
+  font-size: 2.6rem;
+  line-height: 1.15;
 }
 
-h2 {
-  font-size: 1.3rem;
-  line-height: 1.4;
-}
-
-.subtitle {
-  margin: 0.5rem 0 0;
-  color: var(--muted);
-}
-
-/* About page: photo on the left, introduction and contact links on its right */
-.intro {
+/* About page: text on the left, photo with contact links on the right */
+.about {
   display: grid;
-  grid-template: "photo head" 1fr "photo contact" 1fr / var(--side) 1fr;
-  column-gap: var(--gap);
+  grid-template: "head side" auto "bio side" 1fr / 1fr 22rem;
+  gap: 1.5rem 4rem;
 }
 
-.photo {
-  grid-area: photo;
+.about h1 {
+  grid-area: head;
+}
+
+.bio {
+  grid-area: bio;
+}
+
+.bio p {
+  margin: 0 0 1.15rem;
+}
+
+.side {
+  grid-area: side;
+}
+
+.side img {
   display: block;
   width: 100%;
   height: auto;
 }
 
-/* Welcome and the contact links are centred together beside the photo */
-.intro h1 {
-  grid-area: head;
-  align-self: end;
-  font-size: 3.5rem;
-  font-weight: 700;
-  line-height: 1.1;
+.contact {
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
 }
 
-/* Contact links: one highlighted row */
-.contact {
-  grid-area: contact;
-  align-self: start;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.5rem;
-  margin: 1.5rem 0 0;
-  padding: 1rem 1.5rem;
-  list-style: none;
-  background: #edf2f8;
+.contact li + li {
+  margin-top: 0.5rem;
 }
 
 .contact a {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  font-weight: 600;
 }
 
 .contact a:hover {
@@ -169,26 +155,28 @@ h2 {
 
 .contact svg {
   flex: none;
-  width: 1.25rem;
-  height: 1.25rem;
+  width: 1.2rem;
+  height: 1.2rem;
 }
 
-/* Sections: heading on the left, content on the right */
+/* Background and Publications pages: heading on the left, content on the right */
+.subtitle {
+  margin: 0.6rem 0 0;
+  color: var(--muted);
+}
+
 section {
   display: grid;
-  grid-template-columns: var(--side) 1fr;
-  gap: 1rem var(--gap);
-  margin-top: 3rem;
+  grid-template-columns: 12rem 1fr;
+  gap: 1rem 3rem;
+  margin-top: 2.5rem;
   padding-top: 2rem;
   border-top: 1px solid var(--line);
 }
 
-section p {
-  margin: 0;
-}
-
-section p + p {
-  margin-top: 1.25rem;
+h2 {
+  font-size: 1.3rem;
+  line-height: 1.4;
 }
 
 .entries,
@@ -200,7 +188,7 @@ section p + p {
 
 .entries li + li,
 .publications li + li {
-  margin-top: 1.5rem;
+  margin-top: 1.25rem;
 }
 
 .entries span {
@@ -213,16 +201,19 @@ strong {
   color: var(--navy);
 }
 
-/* Phones and small tablets */
-@media (max-width: 48rem) {
+@media (max-width: 56rem) {
+  .about {
+    grid-template-columns: 1fr 16rem;
+    column-gap: 2.5rem;
+  }
+}
+
+/* Phones: Welcome, then the photo and links, then the text */
+@media (max-width: 44rem) {
   .bar,
   main {
     padding-left: 1.5rem;
     padding-right: 1.5rem;
-  }
-
-  nav {
-    column-gap: 1.5rem;
   }
 
   main {
@@ -230,40 +221,18 @@ strong {
   }
 
   h1 {
-    font-size: 2rem;
+    font-size: 2.1rem;
   }
 
-  .intro {
-    grid-template: "head head" auto "photo contact" auto / 7rem 1fr;
-    gap: 1.5rem 0.75rem;
+  .about {
+    grid-template: "head" auto "side" auto "bio" auto / 1fr;
   }
 
-  .intro h1 {
-    font-size: 2.75rem;
-  }
-
-  .contact {
-    align-self: stretch;
-    flex-direction: column;
-    flex-wrap: nowrap;
-    justify-content: center;
-    margin: 0;
-    padding: 0.75rem;
-    font-size: 0.85rem;
-    overflow-wrap: anywhere;
-  }
-
-  .contact a {
-    gap: 0.4rem;
-  }
-
-  .contact svg {
-    width: 1rem;
-    height: 1rem;
+  .side img {
+    max-width: 18rem;
   }
 
   section {
     grid-template-columns: 1fr;
-    margin-top: 2.5rem;
   }
 }
